@@ -9,7 +9,8 @@ using docker-compose.yml
 ```yml
 ```
 ### Mongodb Container
-when using docker command
+when using docker command    
+read more here .. https://hub.docker.com/_/mongo#docker-secrets
 ``` shell
 docker volume create mongo-data
 docker run --name mongodb -p 28017:27017 -v mongo-data:/data/db -d mongo
@@ -25,6 +26,10 @@ services:
       - 28017:27017
     volumes:
       - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: {{USERNAME}}
+      MONGO_INITDB_ROOT_PASSWORD: {{PWD}}
+      MONGO_INITDB_DATABASE: {{DBNAME}}
 
 volumes:
         mongo-data:
@@ -49,14 +54,29 @@ using docker-compose.yml
 ```yml
 version: '3'
 services:
-   my-db:
+   postgresdb:
+     container_name: postgresdb
      image: postgres
      volumes:
-        - db-data:/var/lib/postgresql/data
+        - pg-data:/var/lib/postgresql/data
      ports:
-        - 5432:5432   
+        - 5432:5432
+     environment:
+       - POSTGRES_PASSWORD=admin
+        
+   pgadmin4:
+     container_name: pgadmin4
+     image: dpage/pgadmin4
+     links:
+       - postgresdb
+     ports:
+        - 5050:80
+     environment:
+       - PGADMIN_DEFAULT_EMAIL="email@domain.com"
+       - PGADMIN_DEFAULT_PASSWORD=postgres
+        
 volumes:
-  db-data:
+  pg-data:
      driver: local  
 ```
 ### MySQL Container
