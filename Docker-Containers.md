@@ -1,9 +1,14 @@
 ## Useful Contianer setup
 
-#### Cassandra
+### Cassandra
 https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84
-
-#### Mongodb Container
+when using docker command
+``` shell
+```
+using docker-compose.yml
+```yml
+```
+### Mongodb Container
 when using docker command
 ``` shell
 docker volume create mongo-data
@@ -25,8 +30,49 @@ volumes:
         mongo-data:
 
 ```
-#### MySQL Container
-#### RabbitMQ Container
+### Postgres DB Container
+
+when using docker command
+``` shell
+# postgres container
+docker run -p 5432:5432 --name my-postgres -e POSTGRES_PASSWORD=admin -d postgres
+
+# pgadmin container
+docker run -p 5050:80 --name my-postgres-pgadmin4 \
+                      --link my-postgres \
+                      -e "PGADMIN_DEFAULT_EMAIL=email@domain.com" \
+                      -e "PGADMIN_DEFAULT_PASSWORD=postgres" \
+                      -d dpage/pgadmin4
+
+```
+using docker-compose.yml
+```yml
+version: '3'
+services:
+   my-db:
+     image: postgres
+     volumes:
+        - db-data:/var/lib/postgresql/data
+     ports:
+        - 5432:5432   
+volumes:
+  db-data:
+     driver: local  
+```
+### MySQL Container
+when using docker command
+``` shell
+```
+using docker-compose.yml
+```yml
+```
+### RabbitMQ Container
+when using docker command
+``` shell
+```
+using docker-compose.yml
+```yml
+```
 
 ### Docker Commands
 
