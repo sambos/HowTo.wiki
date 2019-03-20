@@ -83,7 +83,9 @@ services:
      ports:
         - 5432:5432
      environment:
+       - POSTGRES_USER=test
        - POSTGRES_PASSWORD=admin
+       - POSTGRES_DB=testdb
         
    pgadmin4:
      container_name: pgadmin4
@@ -93,13 +95,22 @@ services:
      ports:
         - 5050:80
      environment:
-       - PGADMIN_DEFAULT_EMAIL="email@domain.com"
+       - PGADMIN_DEFAULT_EMAIL=email@domain.com
        - PGADMIN_DEFAULT_PASSWORD=postgres
         
 volumes:
   pg-data:
      driver: local  
 ```
+* Login http://localhost:5050 with email@domain.com/postgres
+* Add New Server
+* under connection tab:
+  * enter name of connection
+  * host as 'my-postgres' name of postgres container
+  * maintenance db : testdb
+  * user: test
+  * pass: admin
+
 ### MySQL Container
 when using docker command
 ``` shell
