@@ -1,7 +1,8 @@
 ## Useful Contianer setup
 
 ### Cassandra Container
- [more details here](https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84)   
+* [more details here](https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84)   
+* [bitnami image](https://hub.docker.com/r/bitnami/cassandra/)
 
 when using docker command
 ``` shell
