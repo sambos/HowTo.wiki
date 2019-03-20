@@ -7,6 +7,7 @@ when using docker command
 ```
 using docker-compose.yml
 ```yml
+
 ```
 ### Mongodb Container
 when using docker command    
@@ -85,6 +86,26 @@ when using docker command
 ```
 using docker-compose.yml
 ```yml
+
+version: '3'
+services:
+  mysql:
+    image: mysql
+    volumes:
+       - db-data:/var/lib/mysql/data
+    networks:
+       - overlay
+    deploy:
+      mode: replicated
+      replicas: 2
+      endpoint_mode: dnsrr
+
+volumes:
+  db-data:
+
+networks:
+  overlay:
+
 ```
 ### RabbitMQ Container
 example: http://www.andyfrench.info/2017/08/quick-rabbitmq-using-docker.html
