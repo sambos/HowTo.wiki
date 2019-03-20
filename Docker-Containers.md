@@ -1,9 +1,25 @@
 ## Useful Contianer setup
 
-### Cassandra
-https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84
+### Cassandra Container
+ [more details here](https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84)   
+
 when using docker command
 ``` shell
+# pull images for server and studio
+docker pull datastax/dse-server:latest
+docker pull datastax/dse-studio:latest
+
+# Cassandra Server
+docker run -e DS_LICENSE=accept --memory 4g --name my-dse -d datastax/dse-server -g -s -k
+
+* The -g flag starts a Node with Graph Model enabled
+* The -s flag starts a Node with Search Engine enabled
+* The -k flag starts a Node with Spark Analytics enabled
+
+# Datastax Studio for Cassandra
+docker run -e DS_LICENSE=accept --link my-dse -p 9091:9091 --memory 1g --name my-studio -d datastax/dse-studio
+
+* http://localhost:9091 
 ```
 using docker-compose.yml
 ```yml
