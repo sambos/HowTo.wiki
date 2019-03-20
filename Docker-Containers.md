@@ -87,11 +87,35 @@ using docker-compose.yml
 ```yml
 ```
 ### RabbitMQ Container
+example: http://www.andyfrench.info/2017/08/quick-rabbitmq-using-docker.html
+
 when using docker command
 ``` shell
+# just rabbitmq
+docker run -d --hostname my-rabbit --name some-rabbit -p 5672:5672 -p 15672:15672 rabbitmq:3
+
+# If you’d like to use the RabbitMQ management tool, then run this instead (which runs RabbitMQ and the management tool)
+docker run -d --hostname my-rabbit --name some-rabbit -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+
 ```
 using docker-compose.yml
 ```yml
+
+version: '3'
+services:
+  rabbitmq:
+    container_name: rabbitmq-management
+    image: rabbitmq:3-management
+    ports:
+      - 5672:5672
+      - 15672:15672
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+volumes:
+    rabbitmq-data:
+        driver: local
+
 ```
 
 ### Docker Commands
