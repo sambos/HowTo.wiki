@@ -1,5 +1,7 @@
 ## Useful Contianer setup
 
+* [netflix docker-compose example](https://github.com/Netflix/osstracker/blob/master/docker-compose.yml)
+
 ### Cassandra Container
 * [more details here](https://medium.com/@michaeljpr/five-minute-guide-getting-started-with-cassandra-on-docker-4ef69c710d84)   
 * [bitnami image](https://hub.docker.com/r/bitnami/cassandra/)
