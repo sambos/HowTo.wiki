@@ -9,5 +9,6 @@ docker exec -it <mycontainer> bash
 
 docker build -t bitnami/cassandra:latest https://github.com/bitnami/bitnami-docker-cassandra.git
 
+docker-compose run cqlsh
 Volume commands:
 ```
