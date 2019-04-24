@@ -1,9 +1,10 @@
-* Cassandra
-* Mongodb
-* Postgres
-* MySQL
-* RabbitMQ
-* Kafka
+* [Cassandra](#cassandra-container)
+* [Mongodb](#mongodb-container)
+* [Postgres](#postgres-container)
+* [MySQL](#mysql-container)
+* [RabbitMQ](#rabbitmq-container)
+* [KafKA](#kafka-container)
+* [KAFKA with Kafka Manager UI](#kafka-container-with-spotify-kafkamanager-ui)
 
 ## Useful Contianer setup
 
@@ -266,7 +267,7 @@ docker exec kafka_kafka_1 kafka-topics --create --topic foo2 --partitions 1 --re
 * then run: kafka-topics --create --topic foo2 --partitions 1 --replication-factor 1 --if-not-exists --zookeeper zookeeper:2181
 ```
 
-### KAFKA Container & spotify kafkamanager UI
+### KAFKA Container with spotify kafkamanager UI
 
 Kafaka manager UI 
 * http://localhost:9000
