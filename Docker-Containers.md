@@ -2,6 +2,7 @@
 * [Mongodb](#mongodb-container)
 * [Postgres](#postgres-container)
 * [MySQL](#mysql-container)
+* [Oracle](#oracle-container)
 * [RabbitMQ](#rabbitmq-container)
 * [KafKA](#kafka-container)
 * [KAFKA with Kafka Manager UI](#kafka-container-with-spotify-kafkamanager-ui)
@@ -146,6 +147,53 @@ networks:
   overlay:
 
 ```
+
+### Oracle Container
+Oracle Database 12c Enterprise Edition Release 12.2.0.1.0
+
+when using docker command
+``` shell
+docker exec -it OracleDB bash -c "source /home/oracle/.bashrc; sqlplus /nolog"
+
+# connection details:
+https://dzone.com/articles/oracle-12c-image-installation-in-docker
+
+HostName: localhost (hostname will be System IP address if you installed in any Linux VM)
+Port: 1521
+UserName and Password: dummy
+Service Name: ORCLCDB.localdomain 
+
+#commands in sqlplus
+connect sys as sysdba;
+-- Here enter the password as 'Oradoc_db1'
+alter session set "_ORACLE_SCRIPT"=true;
+create user dummy identified by dummy;
+GRANT CONNECT, RESOURCE, DBA TO dummy;
+--Now create a sample table.
+create table Docker (id int,name varchar2(20));
+--Start inserting values in to the table.
+
+```
+using docker-compose.yml
+```yml
+
+version: '3'
+services:
+  database:
+    image: store/oracle/database-enterprise:12.2.0.1-slim
+    container_name: OracleDB
+    volumes:
+      - oracle-data:/opt/oracle/oradata # persistent oracle database data.
+    ports:
+      - 1521:1521
+      - 8080:8080
+      - 5500:5500
+
+volumes:
+    oracle-data:
+        driver: local
+```
+
 ### RabbitMQ Container
 example: http://www.andyfrench.info/2017/08/quick-rabbitmq-using-docker.html
 
