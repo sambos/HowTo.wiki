@@ -157,6 +157,7 @@ docker exec -it OracleDB bash -c "source /home/oracle/.bashrc; sqlplus /nolog"
 
 # connection details:
 https://dzone.com/articles/oracle-12c-image-installation-in-docker
+https://blog.purestorage.com/docker-oracle-12c-and-persistent-storage/
 
 HostName: localhost (hostname will be System IP address if you installed in any Linux VM)
 Port: 1521
