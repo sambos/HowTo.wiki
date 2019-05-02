@@ -177,22 +177,33 @@ create table Docker (id int,name varchar2(20));
 ```
 using docker-compose.yml
 ```yml
-
 version: '3'
 services:
   database:
     image: store/oracle/database-enterprise:12.2.0.1-slim
     container_name: OracleDB
     volumes:
-      - oracle-data:/opt/oracle/oradata # persistent oracle database data.
+      - oracle-data:/opt/oracle/oradata #/u01/app/oracle - persistent oracle database data.
+      - SPMG-u01:/u01
+      - SPMG-u02:/u02
+      - SPMG-u03:/u03
+      - SPMG-u04:/u04
     ports:
       - 1521:1521
       - 8080:8080
       - 5500:5500
+    environment:
+      - DB_DOMAIN:localdomain
+      - DB_SID:SMPG
+      - DB_PASSWD:Oracle
 
 volumes:
     oracle-data:
         driver: local
+    SPMG-u01:
+    SPMG-u02:
+    SPMG-u03:
+    SPMG-u04:
 ```
 
 ### RabbitMQ Container
