@@ -122,6 +122,8 @@ volumes:
 
 ### MySQL Container
 when using docker command
+
+when using mysql:5.7 you will need --ignore-db-dir=lost+found
 ``` shell
 ```
 using docker-compose.yml
@@ -130,16 +132,25 @@ using docker-compose.yml
 version: '3'
 services:
   mysql:
-    image: mysql
+    image: mysql:5.6
+    restart: always
     volumes:
        - db-data:/var/lib/mysql/data
+    ports:
+       - 3306:3306
+    environment:
+       - MYSQL_ROOT_PASSWORD=guest
+       - MYSQL_USER=guest
+       - MYSQL_PASSWORD=guest
+       - MYSQL_DATABASE=guest
+    command: ["mysqld", "--ignore-db-dir=lost+found"]
     networks:
        - overlay
     deploy:
       mode: replicated
       replicas: 2
       endpoint_mode: dnsrr
-
+  
 volumes:
   db-data:
 
